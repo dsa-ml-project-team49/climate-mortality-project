@@ -51,11 +51,11 @@ Then open GitHub, click **Compare & pull request**, fill in the template, link y
 - Put reusable code (cleaning functions, metrics) in `src/` as `.py` files.
 
 ## Modelling rules (so all results are comparable)
-- Split with a **grouped split by location**. Never a plain random split.
-- Fix `random_state=42`.
+- Use only `Train_1.csv`. Never use `Test.csv`.
+- Split with `train_test_split(test_size=0.20, stratify=y, random_state=42)`. Tune with cross-validation on the 80% only. Evaluate once on the 20% at the end.
+- Fit scalers and encoders on the training part only (use a scikit-learn `Pipeline`).
 - Report accuracy, precision, recall, F1 and ROC-AUC.
-- Never use the target column as a feature. Do not use `location` as a raw feature.
-
+- Never use the target column as a feature. Document how you handle `location`.
 ## Reviewing a PR
 Open the **Files changed** tab and check: does it run, is it clear, are there leftover data files or local paths, does it follow the rules above? Comment on specific lines, then **Approve** or **Request changes**. Please review within 24 hours.
 
